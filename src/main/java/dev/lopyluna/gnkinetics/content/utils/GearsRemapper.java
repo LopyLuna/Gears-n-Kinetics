@@ -20,23 +20,32 @@ public class GearsRemapper {
     private static final Map<Block, Block> BLOCK_REMAP = new HashMap<>();
 
     public static Item remapItem(Item item) {
-        var newItem = ITEM_REMAP.get(item);
+        var newItem = itemTarget(item);
         return newItem != null ? newItem : item;
     }
 
     public static ItemStack remapItemStack(ItemStack stack) {
-        var item = ITEM_REMAP.get(stack.getItem());
+        var item = itemTarget(stack.getItem());
         return item != null ? stack.transmuteCopy(item) : stack;
     }
 
     public static Block remapBlock(Block block) {
-        var newBlock = BLOCK_REMAP.get(block);
+        var newBlock = blockTarget(block);
         return newBlock != null ? newBlock : block;
     }
 
     public static BlockState remapBlockState(BlockState state) {
-        var block = BLOCK_REMAP.get(state.getBlock());
+        var block = blockTarget(state.getBlock());
         return block != null ? BlockHelper.copyProperties(state, block.defaultBlockState()) : state;
+    }
+
+    // The remap targets are stored on the Block/Item itself (see RemapTarget), so these are field reads.
+    private static Block blockTarget(Block block) {
+        return block == null ? null : ((RemapTarget.OfBlock) block).gnkinetics$getRemapTarget();
+    }
+
+    private static Item itemTarget(Item item) {
+        return item == null ? null : ((RemapTarget.OfItem) item).gnkinetics$getRemapTarget();
     }
 
     public static void register() {
@@ -55,6 +64,7 @@ public class GearsRemapper {
             if (remapped == null) continue;
             BLOCK_REMAP.put(block, remapped);
         }
+        BLOCK_REMAP.forEach((from, to) -> ((RemapTarget.OfBlock) from).gnkinetics$setRemapTarget(to));
     }
 
     public static void buildItemRemap() {
@@ -66,6 +76,7 @@ public class GearsRemapper {
             if (remapped == null) continue;
             ITEM_REMAP.put(item, remapped);
         }
+        ITEM_REMAP.forEach((from, to) -> ((RemapTarget.OfItem) from).gnkinetics$setRemapTarget(to));
     }
 
     private static Block remapBlocks(ResourceLocation blockLoc) {

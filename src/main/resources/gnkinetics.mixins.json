@@ -16,9 +16,11 @@
     "ServerGamePacketListenerImplAccessor",
     "ShaftBlockPlacementHelperMixin",
     "remappings.BlockMixin",
+    "remappings.BlockRemapTargetMixin",
     "remappings.BlockStateBaseMixin",
     "remappings.BuildCreativeModeTabContentsEventMixin",
     "remappings.ItemMixin",
+    "remappings.ItemRemapTargetMixin",
     "remappings.ItemStackMixin",
     "remappings.LevelChunkSectionMixin",
     "remappings.LevelMixin"
